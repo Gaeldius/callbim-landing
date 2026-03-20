@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Bim — Appelle depuis ton Mac en un clic</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #34C759;
+            --green-bright: #4AE472;
+            --green-dark: #1B9E3E;
+            --green-glow: rgba(52, 199, 89, 0.4);
+            --dark: #0A0A0C;
+            --dark-card: #131316;
+            --dark-border: #1E1E24;
+            --gray: #6E6E80;
+            --light: #E8E8ED;
+            --white: #FAFAFA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ═══════ GRAIN OVERLAY ═══════ */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        /* ═══════ NAVBAR ═══════ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px) saturate(1.8);
+            background: rgba(10, 10, 12, 0.7);
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .nav-brand span {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .lang-switch {
+            color: var(--gray) !important;
+            font-size: 0.85rem !important;
+            border: 1px solid var(--dark-border);
+            padding: 6px 14px;
+            border-radius: 100px;
+            transition: all 0.3s;
+        }
+
+        .lang-switch:hover {
+            color: var(--white) !important;
+            border-color: var(--gray);
+        }
+
+        .nav-cta {
+            background: var(--green) !important;
+            color: var(--dark) !important;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--green-bright) !important;
+            box-shadow: 0 0 30px var(--green-glow);
+            transform: translateY(-1px);
+        }
+
+        /* ═══════ HERO ═══════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Radial glow behind hero */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -55%);
+            filter: blur(80px);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1px solid var(--dark-border);
+            background: var(--dark-card);
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin-bottom: 40px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse-dot 2s ease infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--green-glow); }
+            50% { opacity: 0.8; box-shadow: 0 0 0 6px transparent; }
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            margin-bottom: 28px;
+            animation: fadeUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 .accent {
+            background: linear-gradient(135deg, var(--green), var(--green-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--gray);
+            max-width: 540px;
+            line-height: 1.7;
+            font-weight: 400;
+            margin-bottom: 48px;
+            animation: fadeUp 0.8s ease 0.2s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            animation: fadeUp 0.8s ease 0.3s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: var(--green);
+            color: var(--dark);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-bright);
+            box-shadow: 0 0 50px var(--green-glow), 0 8px 32px rgba(0,0,0,0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: transparent;
+            color: var(--light);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            border: 1px solid var(--dark-border);
+            border-radius: 100px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gray);
+            background: var(--dark-card);
+        }
+
+        /* ═══════ MOCKUP ═══════ */
+        .hero-mockup {
+            margin-top: 80px;
+            position: relative;
+            animation: fadeUp 1s ease 0.5s both;
+        }
+
+        .menubar-mock {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 12px;
+            padding: 8px 0;
+            width: 280px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.6), 0 0 60px var(--green-glow);
+        }
+
+        .mock-item {
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        .mock-item.detected {
+            color: var(--green);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .mock-item.call {
+            background: linear-gradient(90deg, rgba(52, 199, 89, 0.15), transparent);
+            color: var(--green-bright);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .mock-item.call:hover {
+            background: linear-gradient(90deg, rgba(52, 199, 89, 0.25), transparent);
+        }
+
+        .mock-separator {
+            height: 1px;
+            background: var(--dark-border);
+            margin: 6px 0;
+        }
+
+        .mock-item.disabled {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .mock-shortcut {
+            margin-left: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--gray);
+            background: rgba(255,255,255,0.05);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* Floating phone icon above mockup */
+        .floating-icon {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 64px;
+            height: 64px;
+            background: var(--green);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 12px 40px var(--green-glow);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        /* ═══════ FEATURES ═══════ */
+        .features {
+            padding: 120px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--green);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 60px;
+            line-height: 1.1;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 20px;
+            padding: 40px 32px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--green), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(52, 199, 89, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(52, 199, 89, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ═══════ HOW IT WORKS ═══════ */
+        .how-it-works {
+            padding: 120px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            left: 32px;
+            top: 32px;
+            bottom: 32px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--green), var(--dark-border));
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+            padding: 32px 0;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            min-width: 64px;
+            border-radius: 50%;
+            background: var(--dark-card);
+            border: 2px solid var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--green);
+            z-index: 1;
+        }
+
+        .step-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .step-content p {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .step-content .kbd {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--dark-border);
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--light);
+        }
+
+        /* ═══════ COMPATIBILITY ═══════ */
+        .compat {
+            padding: 120px 40px;
+            text-align: center;
+        }
+
+        .compat-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 24px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compat-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(0deg, rgba(52, 199, 89, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .compat-box h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .compat-box p {
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .compat-tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .compat-tag {
+            padding: 10px 20px;
+            border-radius: 100px;
+            border: 1px solid var(--dark-border);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .compat-tag svg {
+            width: 16px;
+            height: 16px;
+            color: var(--green);
+        }
+
+        /* ═══════ CTA SECTION ═══════ */
+        .cta-section {
+            padding: 120px 40px 160px;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(100px);
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .cta-section p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        /* ═══════ FOOTER ═══════ */
+        footer {
+            padding: 40px;
+            border-top: 1px solid var(--dark-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer span {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--green);
+        }
+
+        /* ═══════ ANIMATIONS ═══════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ═══════ RESPONSIVE ═══════ */
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            .nav-links { gap: 16px; }
+            .nav-links a:not(.nav-cta):not(.lang-switch) { display: none; }
+            .hero { padding: 100px 24px 60px; }
+            .features { padding: 80px 24px; }
+            .features-grid { grid-template-columns: 1fr; gap: 16px; }
+            .how-it-works { padding: 80px 24px; }
+            .step { gap: 20px; }
+            .step-number { width: 48px; height: 48px; min-width: 48px; font-size: 1.1rem; }
+            .steps::before { left: 23px; }
+            .compat { padding: 80px 24px; }
+            .compat-box { padding: 40px 24px; }
+            .cta-section { padding: 80px 24px 120px; }
+            .hero-actions { flex-direction: column; width: 100%; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            footer { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════ NAV ═══════ -->
+    <nav>
+        <a href="#" class="nav-brand">
+            <img src="icon.png" alt="Call Bim">
+            <span>Call Bim</span>
+        </a>
+        <div class="nav-links">
+            <a href="#features">Fonctionnalités</a>
+            <a href="#how">Comment ça marche</a>
+            <a href="index.html" class="lang-switch">🇬🇧 EN</a>
+            <a href="https://apps.apple.com/app/call-bim/id6760911193" class="nav-cta">Télécharger</a>
+        </div>
+    </nav>
+
+    <!-- ═══════ HERO ═══════ -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Disponible sur macOS 13+
+        </div>
+
+        <h1>Copie. <span class="accent">Bim.</span><br>Ça sonne.</h1>
+
+        <p>Copie un numéro n'importe où sur ton Mac. Call Bim le détecte instantanément et lance l'appel via l'app Téléphone. Zéro friction.</p>
+
+        <div class="hero-actions">
+            <a href="https://apps.apple.com/app/call-bim/id6760911193" class="btn-primary">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Télécharger gratuitement
+            </a>
+            <a href="#how" class="btn-secondary">Comment ça marche</a>
+        </div>
+
+        <!-- Menu bar mockup -->
+        <div class="hero-mockup">
+            <div class="floating-icon">📞</div>
+            <div class="menubar-mock">
+                <div class="mock-item detected">📞 +33 6 12 34 56 78</div>
+                <div class="mock-item call">Appeler +33 6 12 34 56 78</div>
+                <div class="mock-separator"></div>
+                <div class="mock-item disabled">
+                    Raccourci : ⌃⌥C
+                    <span class="mock-shortcut">actif</span>
+                </div>
+                <div class="mock-item disabled">Configurer le raccourci…</div>
+                <div class="mock-separator"></div>
+                <div class="mock-item disabled">Quitter Call Bim</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ FEATURES ═══════ -->
+    <section class="features" id="features">
+        <div class="reveal">
+            <div class="section-label">Fonctionnalités</div>
+            <h2 class="section-title">Minimaliste.<br>Redoutablement efficace.</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">📋</div>
+                <h3>Détection automatique</h3>
+                <p>Copie un numéro depuis Safari, Mail, Notes ou n'importe quelle app. Call Bim le détecte instantanément dans ton presse-papiers.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">⌨️</div>
+                <h3>Raccourci clavier</h3>
+                <p>Configure ton raccourci personnalisé (3 touches minimum). Un combo comme ⌃⌥C et l'appel part directement — sans toucher la souris.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">📱</div>
+                <h3>App Téléphone native</h3>
+                <p>Utilise l'app Téléphone de macOS et la continuité iPhone. L'appel passe par ton vrai numéro, comme si tu décrochais ton iPhone.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🪶</div>
+                <h3>Ultra légère</h3>
+                <p>Moins de 1 Mo. Aucune dépendance, aucun framework externe. L'app vit dans ta barre de menu et consomme quasi rien.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🔒</div>
+                <h3>100% privé</h3>
+                <p>Aucune donnée envoyée. Aucun compte. Aucun tracking. Tout reste sur ton Mac. Point.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🚀</div>
+                <h3>Lancement au démarrage</h3>
+                <p>Ajoute Call Bim à tes éléments de connexion et il sera toujours prêt à détecter tes numéros dès l'allumage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ HOW IT WORKS ═══════ -->
+    <section class="how-it-works" id="how">
+        <div class="reveal">
+            <div class="section-label">En 3 étapes</div>
+            <h2 class="section-title">Simple comme bonjour.</h2>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Copie un numéro</h3>
+                    <p>Depuis n'importe où — un email, une page web, un PDF, un message. Sélectionne le numéro et fais <span class="kbd">⌘C</span>.</p>
+                </div>
+            </div>
+            <div class="step reveal">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Call Bim le détecte</h3>
+                    <p>L'icône de la barre de menu s'anime et le numéro formaté apparaît dans le menu déroulant, prêt à être appelé.</p>
+                </div>
+            </div>
+            <div class="step reveal">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Clique ou raccourci</h3>
+                    <p>Clique sur "Appeler" dans le menu, ou utilise ton raccourci clavier <span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">C</span> pour appeler instantanément.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ COMPATIBILITY ═══════ -->
+    <section class="compat">
+        <div class="compat-box reveal">
+            <h2>Fonctionne avec ton iPhone</h2>
+            <p>Call Bim utilise la fonctionnalité Continuité d'Apple. Ton Mac passe l'appel via ton iPhone connecté au même réseau Wi-Fi et compte iCloud.</p>
+            <div class="compat-tags">
+                <div class="compat-tag">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    macOS 13+
+                </div>
+                <div class="compat-tag">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    Apple Silicon & Intel
+                </div>
+                <div class="compat-tag">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    iPhone requis
+                </div>
+                <div class="compat-tag">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    Signé & Notarisé
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ CTA ═══════ -->
+    <section class="cta-section">
+        <h2 class="reveal">Prêt à appeler<br>depuis ton <span style="color: var(--green)">Mac</span> ?</h2>
+        <p class="reveal">Gratuit. Léger. Sans compte. Télécharge et c'est parti.</p>
+        <div class="reveal">
+            <a href="https://apps.apple.com/app/call-bim/id6760911193" class="btn-primary" style="font-size: 1.1rem; padding: 18px 44px;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Télécharger Call Bim
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer>
+        <span>&copy; 2026 Call Bim. Fait avec passion.</span>
+        <a href="https://github.com/Gaeldius/QuickCall">GitHub</a>
+    </footer>
+
+    <!-- ═══════ SCROLL REVEAL ═══════ -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+                    const index = Array.from(siblings).indexOf(entry.target);
+                    entry.target.style.transitionDelay = `${index * 0.1}s`;
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

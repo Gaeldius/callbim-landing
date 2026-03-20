@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Call Bim — Appelle depuis ton Mac en un clic</title>
+    <title>Call Bim — Call from your Mac in one click</title>
     <link rel="icon" href="icon.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
@@ -104,6 +104,20 @@
             color: var(--white);
         }
 
+        .lang-switch {
+            color: var(--gray) !important;
+            font-size: 0.85rem !important;
+            border: 1px solid var(--dark-border);
+            padding: 6px 14px;
+            border-radius: 100px;
+            transition: all 0.3s;
+        }
+
+        .lang-switch:hover {
+            color: var(--white) !important;
+            border-color: var(--gray);
+        }
+
         .nav-cta {
             background: var(--green) !important;
             color: var(--dark) !important;
@@ -132,7 +146,6 @@
             position: relative;
         }
 
-        /* Radial glow behind hero */
         .hero::before {
             content: '';
             position: absolute;
@@ -325,7 +338,6 @@
             border-radius: 4px;
         }
 
-        /* Floating phone icon above mockup */
         .floating-icon {
             position: absolute;
             top: -30px;
@@ -658,7 +670,7 @@
         @media (max-width: 768px) {
             nav { padding: 16px 20px; }
             .nav-links { gap: 16px; }
-            .nav-links a:not(.nav-cta) { display: none; }
+            .nav-links a:not(.nav-cta):not(.lang-switch) { display: none; }
             .hero { padding: 100px 24px 60px; }
             .features { padding: 80px 24px; }
             .features-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -684,9 +696,10 @@
             <span>Call Bim</span>
         </a>
         <div class="nav-links">
-            <a href="#features">Fonctionnalités</a>
-            <a href="#how">Comment ça marche</a>
-            <a href="https://apps.apple.com/app/call-bim/id6760911193" class="nav-cta">Télécharger</a>
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="fr.html" class="lang-switch">🇫🇷 FR</a>
+            <a href="https://apps.apple.com/app/call-bim/id6760911193" class="nav-cta">Download</a>
         </div>
     </nav>
 
@@ -694,35 +707,35 @@
     <section class="hero">
         <div class="hero-badge">
             <span class="dot"></span>
-            Disponible sur macOS 13+
+            Available on macOS 13+
         </div>
 
-        <h1>Copie. <span class="accent">Bim.</span><br>Ça sonne.</h1>
+        <h1>Copy. <span class="accent">Bim.</span><br>It rings.</h1>
 
-        <p>Copie un numéro n'importe où sur ton Mac. Call Bim le détecte instantanément et lance l'appel via l'app Téléphone. Zéro friction.</p>
+        <p>Copy a phone number anywhere on your Mac. Call Bim detects it instantly and dials through the native Phone app. Zero friction.</p>
 
         <div class="hero-actions">
             <a href="https://apps.apple.com/app/call-bim/id6760911193" class="btn-primary">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                Télécharger gratuitement
+                Download for free
             </a>
-            <a href="#how" class="btn-secondary">Comment ça marche</a>
+            <a href="#how" class="btn-secondary">How it works</a>
         </div>
 
         <!-- Menu bar mockup -->
         <div class="hero-mockup">
             <div class="floating-icon">📞</div>
             <div class="menubar-mock">
-                <div class="mock-item detected">📞 +33 6 12 34 56 78</div>
-                <div class="mock-item call">Appeler +33 6 12 34 56 78</div>
+                <div class="mock-item detected">📞 +1 (555) 123-4567</div>
+                <div class="mock-item call">Call +1 (555) 123-4567</div>
                 <div class="mock-separator"></div>
                 <div class="mock-item disabled">
-                    Raccourci : ⌃⌥C
-                    <span class="mock-shortcut">actif</span>
+                    Shortcut: ⌃⌥C
+                    <span class="mock-shortcut">active</span>
                 </div>
-                <div class="mock-item disabled">Configurer le raccourci…</div>
+                <div class="mock-item disabled">Configure shortcut…</div>
                 <div class="mock-separator"></div>
-                <div class="mock-item disabled">Quitter Call Bim</div>
+                <div class="mock-item disabled">Quit Call Bim</div>
             </div>
         </div>
     </section>
@@ -730,39 +743,39 @@
     <!-- ═══════ FEATURES ═══════ -->
     <section class="features" id="features">
         <div class="reveal">
-            <div class="section-label">Fonctionnalités</div>
-            <h2 class="section-title">Minimaliste.<br>Redoutablement efficace.</h2>
+            <div class="section-label">Features</div>
+            <h2 class="section-title">Minimalist.<br>Ruthlessly efficient.</h2>
         </div>
         <div class="features-grid">
             <div class="feature-card reveal">
                 <div class="feature-icon">📋</div>
-                <h3>Détection automatique</h3>
-                <p>Copie un numéro depuis Safari, Mail, Notes ou n'importe quelle app. Call Bim le détecte instantanément dans ton presse-papiers.</p>
+                <h3>Auto detection</h3>
+                <p>Copy a number from Safari, Mail, Notes or any app. Call Bim instantly detects it in your clipboard.</p>
             </div>
             <div class="feature-card reveal">
                 <div class="feature-icon">⌨️</div>
-                <h3>Raccourci clavier</h3>
-                <p>Configure ton raccourci personnalisé (3 touches minimum). Un combo comme ⌃⌥C et l'appel part directement — sans toucher la souris.</p>
+                <h3>Keyboard shortcut</h3>
+                <p>Set up your custom shortcut (3 keys minimum). A combo like ⌃⌥C and the call goes out — no mouse needed.</p>
             </div>
             <div class="feature-card reveal">
                 <div class="feature-icon">📱</div>
-                <h3>App Téléphone native</h3>
-                <p>Utilise l'app Téléphone de macOS et la continuité iPhone. L'appel passe par ton vrai numéro, comme si tu décrochais ton iPhone.</p>
+                <h3>Native Phone app</h3>
+                <p>Uses the macOS Phone app and iPhone Continuity. The call goes through your real number, as if you picked up your iPhone.</p>
             </div>
             <div class="feature-card reveal">
                 <div class="feature-icon">🪶</div>
-                <h3>Ultra légère</h3>
-                <p>Moins de 1 Mo. Aucune dépendance, aucun framework externe. L'app vit dans ta barre de menu et consomme quasi rien.</p>
+                <h3>Ultra lightweight</h3>
+                <p>Less than 1 MB. No dependencies, no external frameworks. Lives in your menu bar and uses virtually no resources.</p>
             </div>
             <div class="feature-card reveal">
                 <div class="feature-icon">🔒</div>
-                <h3>100% privé</h3>
-                <p>Aucune donnée envoyée. Aucun compte. Aucun tracking. Tout reste sur ton Mac. Point.</p>
+                <h3>100% private</h3>
+                <p>No data sent. No account. No tracking. Everything stays on your Mac. Period.</p>
             </div>
             <div class="feature-card reveal">
                 <div class="feature-icon">🚀</div>
-                <h3>Lancement au démarrage</h3>
-                <p>Ajoute Call Bim à tes éléments de connexion et il sera toujours prêt à détecter tes numéros dès l'allumage.</p>
+                <h3>Launch at startup</h3>
+                <p>Add Call Bim to your login items and it will always be ready to detect your numbers as soon as you boot up.</p>
             </div>
         </div>
     </section>
@@ -770,29 +783,29 @@
     <!-- ═══════ HOW IT WORKS ═══════ -->
     <section class="how-it-works" id="how">
         <div class="reveal">
-            <div class="section-label">En 3 étapes</div>
-            <h2 class="section-title">Simple comme bonjour.</h2>
+            <div class="section-label">In 3 steps</div>
+            <h2 class="section-title">Dead simple.</h2>
         </div>
         <div class="steps">
             <div class="step reveal">
                 <div class="step-number">1</div>
                 <div class="step-content">
-                    <h3>Copie un numéro</h3>
-                    <p>Depuis n'importe où — un email, une page web, un PDF, un message. Sélectionne le numéro et fais <span class="kbd">⌘C</span>.</p>
+                    <h3>Copy a number</h3>
+                    <p>From anywhere — an email, a webpage, a PDF, a message. Select the number and hit <span class="kbd">⌘C</span>.</p>
                 </div>
             </div>
             <div class="step reveal">
                 <div class="step-number">2</div>
                 <div class="step-content">
-                    <h3>Call Bim le détecte</h3>
-                    <p>L'icône de la barre de menu s'anime et le numéro formaté apparaît dans le menu déroulant, prêt à être appelé.</p>
+                    <h3>Call Bim detects it</h3>
+                    <p>The menu bar icon animates and the formatted number appears in the dropdown, ready to be called.</p>
                 </div>
             </div>
             <div class="step reveal">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                    <h3>Clique ou raccourci</h3>
-                    <p>Clique sur "Appeler" dans le menu, ou utilise ton raccourci clavier <span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">C</span> pour appeler instantanément.</p>
+                    <h3>Click or shortcut</h3>
+                    <p>Click "Call" in the menu, or use your keyboard shortcut <span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">C</span> to call instantly.</p>
                 </div>
             </div>
         </div>
@@ -801,8 +814,8 @@
     <!-- ═══════ COMPATIBILITY ═══════ -->
     <section class="compat">
         <div class="compat-box reveal">
-            <h2>Fonctionne avec ton iPhone</h2>
-            <p>Call Bim utilise la fonctionnalité Continuité d'Apple. Ton Mac passe l'appel via ton iPhone connecté au même réseau Wi-Fi et compte iCloud.</p>
+            <h2>Works with your iPhone</h2>
+            <p>Call Bim uses Apple's Continuity feature. Your Mac places the call through your iPhone connected to the same Wi-Fi network and iCloud account.</p>
             <div class="compat-tags">
                 <div class="compat-tag">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -814,11 +827,11 @@
                 </div>
                 <div class="compat-tag">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                    iPhone requis
+                    iPhone required
                 </div>
                 <div class="compat-tag">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                    Signé & Notarisé
+                    Signed & Notarized
                 </div>
             </div>
         </div>
@@ -826,20 +839,20 @@
 
     <!-- ═══════ CTA ═══════ -->
     <section class="cta-section">
-        <h2 class="reveal">Prêt à appeler<br>depuis ton <span style="color: var(--green)">Mac</span> ?</h2>
-        <p class="reveal">Gratuit. Léger. Sans compte. Télécharge et c'est parti.</p>
+        <h2 class="reveal">Ready to call<br>from your <span style="color: var(--green)">Mac</span>?</h2>
+        <p class="reveal">Free. Lightweight. No account needed. Download and go.</p>
         <div class="reveal">
             <a href="https://apps.apple.com/app/call-bim/id6760911193" class="btn-primary" style="font-size: 1.1rem; padding: 18px 44px;">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                Télécharger Call Bim
+                Download Call Bim
             </a>
         </div>
     </section>
 
     <!-- ═══════ FOOTER ═══════ -->
     <footer>
-        <span>&copy; 2026 Call Bim. Fait avec passion.</span>
-        <a href="https://github.com/Gaeldius/QuickCall">GitHub</a>
+        <span>&copy; 2026 Call Bim. Made with passion.</span>
+        <a href="privacy.html">Privacy Policy</a>
     </footer>
 
     <!-- ═══════ SCROLL REVEAL ═══════ -->
